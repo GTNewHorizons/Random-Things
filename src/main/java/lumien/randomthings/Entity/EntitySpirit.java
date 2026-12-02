@@ -112,8 +112,13 @@ public class EntitySpirit extends EntityMob {
 
     @Override
     protected void dropFewItems(boolean par1, int looting) {
-        int amount = this.rand.nextInt(3) + this.rand.nextInt(1 + looting);
-        this.entityDropItem(new ItemStack(ModItems.ingredients, amount, 3), 0.0F);
+        int remaining = this.rand.nextInt(3) + this.rand.nextInt(1 + looting);
+        final int maxStackSize = new ItemStack(ModItems.ingredients, 1, 3).getMaxStackSize();
+        while (remaining > 0) {
+            final int stackSize = Math.min(remaining, maxStackSize);
+            this.entityDropItem(new ItemStack(ModItems.ingredients, stackSize, 3), 0.0F);
+            remaining -= stackSize;
+        }
     }
 
     /**
