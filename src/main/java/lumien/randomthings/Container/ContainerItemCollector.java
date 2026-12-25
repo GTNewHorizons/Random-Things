@@ -148,7 +148,11 @@ public class ContainerItemCollector extends Container {
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer par1EntityPlayer) {
-        return true;
+    public boolean canInteractWith(EntityPlayer player) {
+        return !te.isInvalid() && player.getDistanceSq(te.xCoord + 0.5, te.yCoord + 0.5, te.zCoord + 0.5) <= 64;
+    }
+
+    public TileEntityAdvancedItemCollector getTileEntity() {
+        return te;
     }
 }

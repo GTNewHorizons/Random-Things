@@ -141,7 +141,8 @@ public class TileEntityEnderEnergyDistributor extends TileEntity implements IEne
     }
 
     public boolean isUseableByPlayer(EntityPlayer player) {
-        return player.getDistanceSq(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D) <= 64.0D;
+        return !this.isInvalid()
+                && player.getDistanceSq(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D) <= 64.0D;
     }
 
     public int getEnergyDistributedLastTick() {
