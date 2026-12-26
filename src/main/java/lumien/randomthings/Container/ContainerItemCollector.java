@@ -5,8 +5,10 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
 
 import lumien.randomthings.Container.Slots.SlotFilter;
+import lumien.randomthings.Library.WorldUtils;
 import lumien.randomthings.TileEntities.TileEntityAdvancedItemCollector;
 
 public class ContainerItemCollector extends Container {
@@ -148,7 +150,22 @@ public class ContainerItemCollector extends Container {
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer par1EntityPlayer) {
-        return true;
+    public boolean canInteractWith(EntityPlayer player) {
+        return WorldUtils.isInPlayersWorld(te, player)
+                && player.getDistanceSq(te.xCoord + 0.5, te.yCoord + 0.5, te.zCoord + 0.5) <= 64;
+    }
+
+    @Override
+    public void onContainerClosed(EntityPlayer player) {
+        super.onContainerClosed(player);
+        // The client counts a click before the server has it, so send the real range in case one came too late
+        World world = te.getWorldObj();
+        if (!world.isRemote) {
+            world.markBlockForUpdate(te.xCoord, te.yCoord, te.zCoord);
+        }
+    }
+
+    public TileEntityAdvancedItemCollector getTileEntity() {
+        return te;
     }
 }
