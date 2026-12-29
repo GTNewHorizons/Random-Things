@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiPlayerInfo;
 import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
@@ -24,6 +25,17 @@ public class WorldUtils {
         World world = player.worldObj;
         return world == te.getWorldObj() && world.blockExists(te.xCoord, te.yCoord, te.zCoord)
                 && world.getTileEntity(te.xCoord, te.yCoord, te.zCoord) == te;
+    }
+
+    public static boolean canInteractWith(TileEntity te, EntityPlayer player) {
+        if (!isInPlayersWorld(te, player)) return false;
+
+        // Keep the normal container range and allow longer clicks accepted by Forge
+        double range = 8;
+        if (player instanceof EntityPlayerMP) {
+            range = Math.max(range, ((EntityPlayerMP) player).theItemInWorldManager.getBlockReachDistance() + 1);
+        }
+        return player.getDistanceSq(te.xCoord + 0.5, te.yCoord + 0.5, te.zCoord + 0.5) <= range * range;
     }
 
     public static void setConnectedBlocksTo(World worldObj, int startX, int startY, int startZ, Block b, int metadata,

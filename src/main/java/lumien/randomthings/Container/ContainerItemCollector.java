@@ -151,8 +151,7 @@ public class ContainerItemCollector extends Container {
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-        return WorldUtils.isInPlayersWorld(te, player)
-                && player.getDistanceSq(te.xCoord + 0.5, te.yCoord + 0.5, te.zCoord + 0.5) <= 64;
+        return WorldUtils.canInteractWith(te, player);
     }
 
     @Override
