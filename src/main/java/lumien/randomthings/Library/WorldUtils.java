@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiPlayerInfo;
 import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
@@ -17,6 +18,13 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import lumien.randomthings.Library.Interfaces.IValidator;
 
 public class WorldUtils {
+
+    /** Whether the tile entity is still in place, in the world the player is in. Doesn't load its chunk */
+    public static boolean isInPlayersWorld(TileEntity te, EntityPlayer player) {
+        World world = player.worldObj;
+        return world == te.getWorldObj() && world.blockExists(te.xCoord, te.yCoord, te.zCoord)
+                && world.getTileEntity(te.xCoord, te.yCoord, te.zCoord) == te;
+    }
 
     public static void setConnectedBlocksTo(World worldObj, int startX, int startY, int startZ, Block b, int metadata,
             Block originalBlock, int originalMetadata) {

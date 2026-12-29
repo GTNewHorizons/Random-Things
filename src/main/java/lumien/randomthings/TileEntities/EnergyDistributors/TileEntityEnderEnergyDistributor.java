@@ -21,7 +21,14 @@ import lumien.randomthings.Library.WorldUtils;
 
 public class TileEntityEnderEnergyDistributor extends TileEntity implements IEnergyReceiver {
 
-    InventoryBasic targetSlots = new InventoryBasic("Targets", false, 8);
+    InventoryBasic targetSlots = new InventoryBasic("Targets", false, 8) {
+
+        @Override
+        public void markDirty() {
+            super.markDirty();
+            TileEntityEnderEnergyDistributor.this.markDirty();
+        }
+    };
 
     protected HashSet<TileEntity> receiverCache;
 
@@ -141,7 +148,8 @@ public class TileEntityEnderEnergyDistributor extends TileEntity implements IEne
     }
 
     public boolean isUseableByPlayer(EntityPlayer player) {
-        return player.getDistanceSq(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D) <= 64.0D;
+        return WorldUtils.isInPlayersWorld(this, player)
+                && player.getDistanceSq(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D) <= 64.0D;
     }
 
     public int getEnergyDistributedLastTick() {
@@ -152,6 +160,7 @@ public class TileEntityEnderEnergyDistributor extends TileEntity implements IEne
         for (int slot = 0; slot < targetSlots.getSizeInventory(); slot++) {
             if (targetSlots.getStackInSlot(slot) != null) {
                 WorldUtils.dropItemStack(worldObj, xCoord, yCoord, zCoord, targetSlots.getStackInSlot(slot));
+                targetSlots.setInventorySlotContents(slot, null);
             }
         }
     }
