@@ -77,7 +77,7 @@ public class GuiHandler implements IGuiHandler {
             case ADVANCED_ITEMCOLLECTOR:
                 return new ContainerItemCollector(player.inventory, (TileEntityAdvancedItemCollector) tileEntity);
             case ONLINE_DETECTOR:
-                return new ContainerOnlineDetector();
+                return new ContainerOnlineDetector((TileEntityOnlineDetector) tileEntity);
             case VOID_STONE:
                 return new ContainerVoidStone(player.inventory);
             case DROP_FILTER:

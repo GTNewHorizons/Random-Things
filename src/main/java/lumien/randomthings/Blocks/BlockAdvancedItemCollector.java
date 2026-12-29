@@ -74,6 +74,7 @@ public class BlockAdvancedItemCollector extends BlockContainerBase {
                                     .setTagCompound((NBTTagCompound) itemstack.getTagCompound().copy());
                         }
                     }
+                    inventory.setInventorySlotContents(i1, null);
                 }
             }
 

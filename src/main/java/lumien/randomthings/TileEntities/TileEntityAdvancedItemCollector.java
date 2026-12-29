@@ -40,6 +40,12 @@ public class TileEntityAdvancedItemCollector extends TileEntity {
                 return par2ItemStack.getItem() instanceof ItemFilter
                         && par2ItemStack.getItemDamage() == ItemFilter.FilterType.ITEM.ordinal();
             }
+
+            @Override
+            public void markDirty() {
+                super.markDirty();
+                TileEntityAdvancedItemCollector.this.markDirty();
+            }
         };
     }
 
