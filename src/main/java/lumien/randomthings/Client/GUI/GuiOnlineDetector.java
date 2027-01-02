@@ -24,7 +24,7 @@ public class GuiOnlineDetector extends GuiContainer {
     GuiTextField usernameInput;
 
     public GuiOnlineDetector(TileEntityOnlineDetector te) {
-        super(new ContainerOnlineDetector());
+        super(new ContainerOnlineDetector(te));
 
         this.te = te;
         this.ySize = 80;
@@ -34,12 +34,7 @@ public class GuiOnlineDetector extends GuiContainer {
     @Override
     protected void actionPerformed(GuiButton buttonPressed) {
         if (buttonPressed == saveButton && !usernameInput.getText().equals("")) {
-            MessageOnlineDetector packet = new MessageOnlineDetector(
-                    usernameInput.getText(),
-                    te.xCoord,
-                    te.yCoord,
-                    te.zCoord,
-                    te.getWorldObj().provider.dimensionId);
+            MessageOnlineDetector packet = new MessageOnlineDetector(usernameInput.getText());
             PacketHandler.INSTANCE.sendToServer(packet);
         }
     }
